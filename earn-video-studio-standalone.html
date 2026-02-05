@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>EARN Video Studio - Professional Recording</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px 20px 15px;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        
+        .header h1 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 0.85em;
+            color: #a0a0b0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px 100px;
+        }
+        
+        .studio-wrapper {
+            position: relative;
+            background: #2a2a3e;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+        
+        .office-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #3d3d52 0%, #2d2d3f 100%);
+            z-index: 1;
+        }
+        
+        .bookshelf {
+            position: absolute;
+            width: 80px;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        .bookshelf.left { left: 10px; }
+        .bookshelf.right { right: 10px; }
+        
+        .book-small {
+            position: absolute;
+            width: 12px;
+            height: 60px;
+            border-radius: 1px;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .bookshelf.left .book-small:nth-child(1) { left: 5px; top: 30px; background: #8B4513; height: 70px; }
+        .bookshelf.left .book-small:nth-child(2) { left: 20px; top: 40px; background: #2F4F4F; }
+        .bookshelf.left .book-small:nth-child(3) { left: 35px; top: 35px; background: #800020; height: 65px; }
+        .bookshelf.left .book-small:nth-child(4) { left: 50px; top: 45px; background: #1a472a; }
+        .bookshelf.left .book-small:nth-child(5) { left: 65px; top: 30px; background: #2c3e50; height: 75px; }
+        
+        .bookshelf.left .book-small:nth-child(6) { left: 5px; top: 120px; background: #4B0082; }
+        .bookshelf.left .book-small:nth-child(7) { left: 20px; top: 130px; background: #556B2F; height: 70px; }
+        .bookshelf.left .book-small:nth-child(8) { left: 35px; top: 125px; background: #8B0000; }
+        .bookshelf.left .book-small:nth-child(9) { left: 50px; top: 135px; background: #2F4F4F; height: 65px; }
+        .bookshelf.left .book-small:nth-child(10) { left: 65px; top: 120px; background: #800020; }
+        
+        .bookshelf.right .book-small:nth-child(1) { left: 5px; top: 35px; background: #2c3e50; height: 65px; }
+        .bookshelf.right .book-small:nth-child(2) { left: 20px; top: 30px; background: #8B0000; height: 70px; }
+        .bookshelf.right .book-small:nth-child(3) { left: 35px; top: 40px; background: #4B0082; }
+        .bookshelf.right .book-small:nth-child(4) { left: 50px; top: 35px; background: #556B2F; height: 65px; }
+        .bookshelf.right .book-small:nth-child(5) { left: 65px; top: 45px; background: #8B4513; }
+        
+        .bookshelf.right .book-small:nth-child(6) { left: 5px; top: 125px; background: #1a472a; height: 70px; }
+        .bookshelf.right .book-small:nth-child(7) { left: 20px; top: 120px; background: #2F4F4F; }
+        .bookshelf.right .book-small:nth-child(8) { left: 35px; top: 130px; background: #800020; height: 65px; }
+        .bookshelf.right .book-small:nth-child(9) { left: 50px; top: 125px; background: #2c3e50; }
+        .bookshelf.right .book-small:nth-child(10) { left: 65px; top: 135px; background: #8B4513; height: 70px; }
+        
+        .video-container {
+            position: relative;
+            z-index: 3;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #videoElement {
+            width: 100%;
+            height: auto;
+            display: block;
+            transform: scaleX(-1);
+            border-radius: 15px;
+        }
+        
+        .camera-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0a0b0;
+        }
+        
+        .camera-placeholder h2 {
+            font-size: 1.2em;
+            margin: 15px 0 10px;
+            color: white;
+        }
+        
+        .recording-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,0,0,0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+            z-index: 4;
+        }
+        
+        .recording-indicator.active {
+            display: flex;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .rec-dot {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.9);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .btn-camera {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-record {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-stop {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+        
+        .btn-switch {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            font-size: 1.5em;
+        }
+        
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+        
+        .info-card p {
+            font-size: 0.9em;
+            color: #a0a0b0;
+            line-height: 1.6;
+        }
+        
+        .tip-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        
+        .tip-list li {
+            padding: 8px 0;
+            font-size: 0.85em;
+            color: #a0a0b0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .tip-list li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .bg-selector {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 15px 0;
+            margin-bottom: 15px;
+        }
+        
+        .bg-option {
+            min-width: 80px;
+            height: 60px;
+            border-radius: 10px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            text-align: center;
+            padding: 5px;
+        }
+        
+        .bg-option.active {
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102,126,234,0.5);
+        }
+        
+        .bg-office { background: linear-gradient(180deg, #3d3d52 0%, #2d2d3f 100%); }
+        .bg-library { background: linear-gradient(180deg, #4a3f35 0%, #2d2520 100%); }
+        .bg-modern { background: linear-gradient(180deg, #e0e0e0 0%, #f5f5f5 100%); color: #333; }
+        .bg-dark { background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%); }
+        
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            z-index: 999;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.2em; }
+            .control-btn { width: 55px; height: 55px; font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🎬</div>
+        <h1>EARN Video Studio</h1>
+        <p>Professional Recording - No App Store Needed</p>
+    </div>
+    
+    <div class="container">
+        <div class="bg-selector">
+            <div class="bg-option bg-office active" data-bg="office">📚 Office</div>
+            <div class="bg-option bg-library" data-bg="library">📖 Library</div>
+            <div class="bg-option bg-modern" data-bg="modern">🏢 Modern</div>
+            <div class="bg-option bg-dark" data-bg="dark">🌙 Dark</div>
+        </div>
+        
+        <div class="studio-wrapper">
+            <div class="office-background" id="bgLayer"></div>
+            
+            <div class="bookshelf left">
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+            </div>
+            
+            <div class="bookshelf right">
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+                <div class="book-small"></div>
+            </div>
+            
+            <div class="video-container">
+                <video id="videoElement" playsinline autoplay muted style="display: none;"></video>
+                <div class="camera-placeholder" id="placeholder">
+                    <div style="font-size: 3em;">📹</div>
+                    <h2>Ready to Record</h2>
+                    <p>Tap camera button below to start</p>
+                </div>
+            </div>
+            
+            <div class="recording-indicator" id="recIndicator">
+                <div class="rec-dot"></div>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <h3>📱 How to Save This as an App</h3>
+            <ul class="tip-list">
+                <li><strong>Android:</strong> Tap browser menu (⋮) → Add to Home Screen</li>
+                <li><strong>iPhone:</strong> Tap Share button → Add to Home Screen</li>
+                <li>Access anytime like a regular app!</li>
+            </ul>
+        </div>
+        
+        <div class="info-card">
+            <h3>💡 Pro Recording Tips</h3>
+            <ul class="tip-list">
+                <li>Position your face in the center</li>
+                <li>Use good front lighting (window or lamp)</li>
+                <li>Hold phone vertically for TikTok/Reels</li>
+                <li>Keep phone steady or use a stand</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button class="control-btn btn-camera" id="cameraBtn" title="Start Camera">📹</button>
+        <button class="control-btn btn-switch" id="switchBtn" title="Switch Camera" disabled>🔄</button>
+        <button class="control-btn btn-record" id="recordBtn" title="Record" disabled>⏺️</button>
+        <button class="control-btn btn-stop" id="stopBtn" title="Stop" disabled>⏹️</button>
+        <button class="control-btn btn-download" id="downloadBtn" title="Download" disabled>⬇️</button>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        const videoElement = document.getElementById('videoElement');
+        const placeholder = document.getElementById('placeholder');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const switchBtn = document.getElementById('switchBtn');
+        const recordBtn = document.getElementById('recordBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const recIndicator = document.getElementById('recIndicator');
+        const timerDisplay = document.getElementById('timer');
+        const bgLayer = document.getElementById('bgLayer');
+        
+        let mediaStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let timerInterval = null;
+        let seconds = 0;
+        let currentCamera = 'user';
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        document.querySelectorAll('.bg-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.bg-option').forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+                
+                const bg = option.dataset.bg;
+                const backgrounds = {
+                    'office': 'linear-gradient(180deg, #3d3d52 0%, #2d2d3f 100%)',
+                    'library': 'linear-gradient(180deg, #4a3f35 0%, #2d2520 100%)',
+                    'modern': 'linear-gradient(180deg, #e0e0e0 0%, #f5f5f5 100%)',
+                    'dark': 'linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%)'
+                };
+                bgLayer.style.background = backgrounds[bg];
+            });
+        });
+        
+        async function startCamera(facingMode = 'user') {
+            try {
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(track => track.stop());
+                }
+                
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: facingMode, width: { ideal: 1920 }, height: { ideal: 1080 } },
+                    audio: true
+                });
+                
+                videoElement.srcObject = mediaStream;
+                videoElement.style.display = 'block';
+                placeholder.style.display = 'none';
+                
+                cameraBtn.disabled = true;
+                switchBtn.disabled = false;
+                recordBtn.disabled = false;
+                
+                showToast('📹 Camera ready!');
+            } catch (error) {
+                showToast('❌ Camera access denied. Check settings.');
+            }
+        }
+        
+        cameraBtn.addEventListener('click', () => startCamera(currentCamera));
+        
+        switchBtn.addEventListener('click', () => {
+            currentCamera = currentCamera === 'user' ? 'environment' : 'user';
+            startCamera(currentCamera);
+            showToast(currentCamera === 'user' ? '🤳 Front camera' : '📷 Back camera');
+        });
+        
+        recordBtn.addEventListener('click', () => {
+            try {
+                recordedChunks = [];
+                
+                const options = { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 2500000 };
+                if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+                    options.mimeType = 'video/webm';
+                }
+                
+                mediaRecorder = new MediaRecorder(mediaStream, options);
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) recordedChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    
+                    downloadBtn.disabled = false;
+                    downloadBtn.onclick = () => {
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `earn-video-${Date.now()}.webm`;
+                        a.click();
+                        showToast('✅ Video saved!');
+                    };
+                };
+                
+                mediaRecorder.start();
+                recordBtn.disabled = true;
+                stopBtn.disabled = false;
+                switchBtn.disabled = true;
+                recIndicator.classList.add('active');
+                
+                seconds = 0;
+                updateTimer();
+                timerInterval = setInterval(updateTimer, 1000);
+                
+                showToast('🔴 Recording started');
+            } catch (error) {
+                showToast('❌ Recording failed. Try again.');
+            }
+        });
+        
+        stopBtn.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                recordBtn.disabled = false;
+                stopBtn.disabled = true;
+                switchBtn.disabled = false;
+                recIndicator.classList.remove('active');
+                clearInterval(timerInterval);
+                showToast('⏹️ Recording stopped');
+            }
+        });
+        
+        function updateTimer() {
+            seconds++;
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+        
+        window.addEventListener('beforeunload', () => {
+            if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+        });
+    </script>
+</body>
+</html>
